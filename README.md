@@ -20,6 +20,12 @@ Collection is reproducible with `python download_data.py` (web download of publi
 
 ---
 
+## Dashboard preview
+
+![Dashboard overview](assets/dashboard_overview.png)
+
+---
+
 ## Run locally
 
 ```bash
