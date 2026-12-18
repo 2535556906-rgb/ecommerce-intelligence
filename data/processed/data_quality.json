@@ -1,0 +1,99 @@
+{
+  "superstore": {
+    "raw_rows": 51290,
+    "raw_columns": 24,
+    "duplicate_rows": 0,
+    "duplicate_row_ids": 0,
+    "missing_postal_code": 41296,
+    "missing_postal_code_pct": 80.51,
+    "invalid_order_dates": 0,
+    "invalid_ship_dates": 0,
+    "negative_or_zero_sales": 0,
+    "negative_or_zero_quantity": 0,
+    "negative_shipping_cost": 0,
+    "discount_out_of_range": 0,
+    "negative_profit_rows": 12544,
+    "negative_profit_pct": 24.46,
+    "rows_dropped_as_invalid": 0,
+    "clean_rows": 51290,
+    "orders": 25035,
+    "products": 10292,
+    "countries": 147,
+    "markets": [
+      "APAC",
+      "Africa",
+      "Canada",
+      "EMEA",
+      "EU",
+      "LATAM",
+      "US"
+    ],
+    "categories": [
+      "Furniture",
+      "Office Supplies",
+      "Technology"
+    ],
+    "min_order_date": "2011-01-01",
+    "max_order_date": "2014-12-31",
+    "discount_min": 0.0,
+    "discount_max": 0.85,
+    "total_sales": 12642501.90988,
+    "total_profit": 1467457.29128
+  },
+  "shipping_benchmarks": {
+    "raw_rows": 330,
+    "columns": 12,
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "clean_rows": 330,
+    "countries": 11,
+    "agents": 20,
+    "weights_g": [
+      250,
+      500,
+      1000,
+      2000,
+      5000
+    ],
+    "quotes_per_country_weight": [
+      6
+    ],
+    "country_names": [
+      "Belgium",
+      "Canada",
+      "France",
+      "Germany",
+      "Italy",
+      "Netherlands",
+      "Poland",
+      "Saudi Arabia",
+      "Spain",
+      "United Kingdom",
+      "United States"
+    ],
+    "snapshot_as_of": "2026-12-02T17:04:15.770Z"
+  },
+  "fulfillment_benchmarks": {
+    "raw_rows": 10,
+    "columns": 14,
+    "clean_rows": 10,
+    "agents": 10,
+    "window_from": "2026-09-28",
+    "window_through": "2026-11-08"
+  },
+  "sources": {
+    "superstore": "https://github.com/bidhan666/global_superstore (public Kaggle Global Superstore mirror)",
+    "shipping_benchmarks": "https://zenodo.org/records/24944148 (CC BY 4.0)",
+    "fulfillment_benchmarks": "https://zenodo.org/records/24944148 (CC BY 4.0)"
+  },
+  "cleaning_steps": [
+    "Read superstore.csv with latin-1 encoding (file contains accented characters).",
+    "Coerced Sales, Quantity, Discount, Profit and Shipping Cost to numeric.",
+    "Parsed mixed Order/Ship date formats (d-m-Y and m/d/Y) with dayfirst=True; 0 unparsed dates.",
+    "Dropped exact duplicate rows and rows missing core fields (0 rows dropped).",
+    "Imputed the 41,296 missing Postal Code values to 'Unknown'; postal code is not used in analysis.",
+    "Engineered Year, Month, Quarter, Unit Price (Sales/Quantity), Shipping Ratio and Profit Margin.",
+    "Cleaned shipping quotes: numeric weights/fees/days, fee per kg, average delivery days; no missing values.",
+    "Cleaned fulfillment benchmark dates and numeric metrics."
+  ]
+}
