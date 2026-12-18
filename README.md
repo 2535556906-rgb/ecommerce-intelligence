@@ -24,6 +24,12 @@ Collection is reproducible with `python download_data.py` (web download of publi
 
 ![Dashboard overview](assets/dashboard_overview.png)
 
+The interface follows an Apple HIG-inspired design pass: system font stack (SF Pro / Helvetica Neue / Segoe UI), a restrained palette of `#F5F5F7` background, `#1D1D1F` ink and a single `#0071E3` accent, hairline dividers, one continuous metrics surface, no decorative gradients or emoji icons. The pass was informed by these open-source skills:
+
+- [chaos-xxl/apple-design-skill](https://github.com/chaos-xxl/apple-design-skill) — Apple design tokens, typography and layout guidance
+- [seira-14/unslop](https://github.com/seira-14/unslop) — anti-AI-slop UI craft playbook
+- [anthropics/skills/frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) — distinctive, intentional frontend design
+
 ---
 
 ## Run locally

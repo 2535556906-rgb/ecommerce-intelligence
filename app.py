@@ -18,90 +18,102 @@ from src.data import get_data
 # ---------------------------------------------------------------------------
 st.set_page_config(
     page_title="Cross-Border E-commerce Intelligence",
-    page_icon="🌍",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-TEAL = "#157a76"
-NAVY = "#16283d"
-GOLD = "#d99a2b"
-CORAL = "#d9534f"
-BLUE = "#2f6fb3"
-PALETTE = ["#157a76", "#2f6fb3", "#d99a2b", "#8e6cb0", "#d9534f", "#5b8c5a", "#7a8a99"]
+INK = "#1d1d1f"
+MUTED = "#6e6e73"
+TEAL = "#0071e3"
+NAVY = "#1d1d1f"
+GOLD = "#ff9f0a"
+CORAL = "#d70015"
+BLUE = "#5e5ce6"
+GREEN = "#248a3d"
+PALETTE = ["#0071e3", "#34c759", "#ff9f0a", "#5e5ce6", "#ff375f", "#64d2ff", "#8e8e93"]
+FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif'
 
 MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 st.markdown(
     """
 <style>
-.block-container { padding-top: 1.1rem; padding-bottom: 2.2rem; max-width: 1450px; }
-.hero {
-  background: linear-gradient(120deg, #0f2c3f 0%, #157a76 100%);
-  border-radius: 16px;
-  padding: 26px 30px 24px 30px;
-  color: white;
-  margin-bottom: 18px;
-  box-shadow: 0 8px 28px rgba(15, 44, 63, 0.18);
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --tertiary: #86868b;
+  --hairline: #d2d2d7;
+  --accent: #0071e3;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
 }
-.hero-kicker { font-size: 0.72rem; letter-spacing: 2.2px; font-weight: 700; opacity: 0.82; }
-.hero-title { font-size: 2.05rem; font-weight: 800; margin-top: 4px; }
-.hero-sub { font-size: 0.98rem; opacity: 0.92; margin-top: 6px; max-width: 980px; }
-.kpi-card {
-  background: #ffffff;
-  border: 1px solid #e4eaf0;
+html, body, [class*="css"] { font-family: var(--font); }
+.stApp { background: var(--bg); color: var(--ink); }
+.block-container { padding-top: 24px; padding-bottom: 64px; max-width: 1320px; }
+header[data-testid="stHeader"] { background: transparent; }
+[data-testid="stToolbar"] { display: none; }
+section[data-testid="stSidebar"] { background: var(--surface); border-right: 1px solid var(--hairline); }
+section[data-testid="stSidebar"] > div { padding-top: 1.1rem; }
+.side-brand { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); }
+.hero { padding: 4px 0 2px 0; margin-bottom: 8px; background: transparent; border: none; border-radius: 0; box-shadow: none; color: var(--ink); }
+.hero-title { font-size: 2.15rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; }
+.hero-sub { font-size: 0.98rem; color: var(--muted); margin-top: 8px; max-width: 78ch; line-height: 1.5; }
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 1px;
+  background: #e5e5ea;
+  border: 1px solid var(--hairline);
   border-radius: 12px;
-  padding: 13px 15px 11px 15px;
-  box-shadow: 0 2px 10px rgba(22, 40, 61, 0.04);
-  height: 108px;
+  overflow: hidden;
+  margin: 8px 0 18px 0;
 }
-.kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px; color: #6b7c8f; font-weight: 700; }
-.kpi-value { font-size: 1.42rem; font-weight: 800; color: #16283d; margin-top: 2px; line-height: 1.2; }
-.kpi-sub { font-size: 0.75rem; color: #7b8b9c; margin-top: 2px; }
+.metric-item { background: var(--surface); padding: 14px 16px 13px 16px; min-height: 88px; }
+.metric-label { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+.metric-value {
+  font-size: 1.35rem; font-weight: 650; color: var(--ink); letter-spacing: -0.02em;
+  margin-top: 2px; line-height: 1.25; font-variant-numeric: tabular-nums;
+}
+.metric-sub { font-size: 0.72rem; color: var(--tertiary); margin-top: 2px; }
 .insight {
-  background: #eef7f6;
-  border-left: 4px solid #157a76;
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 8px 0 16px 0;
-  color: #143d3b;
-  font-size: 0.93rem;
-  line-height: 1.55;
+  background: transparent; border: none; border-top: 1px solid var(--hairline);
+  border-radius: 0; padding: 12px 0 0 0; margin: 10px 0 18px 0;
+  color: var(--ink); font-size: 0.9rem; line-height: 1.6; max-width: 92ch;
 }
 .warn-box {
-  background: #fff8ec;
-  border-left: 4px solid #d99a2b;
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin: 8px 0 16px 0;
-  color: #5d430f;
-  font-size: 0.93rem;
-  line-height: 1.55;
+  background: transparent; border: none; border-top: 1px solid var(--hairline);
+  border-radius: 0; padding: 12px 0 0 0; margin: 10px 0 18px 0;
+  color: var(--ink); font-size: 0.9rem; line-height: 1.65; max-width: 92ch;
 }
 .rec-card {
-  background: #ffffff;
-  border: 1px solid #e4eaf0;
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin-bottom: 12px;
-  box-shadow: 0 2px 10px rgba(22, 40, 61, 0.04);
+  background: transparent; border: none; border-top: 1px solid var(--hairline);
+  border-radius: 0; padding: 16px 0 14px 0; margin: 0; box-shadow: none;
 }
-.rec-title { font-size: 1.0rem; font-weight: 800; color: #157a76; margin-bottom: 4px; }
-.rec-body { font-size: 0.92rem; color: #243b50; line-height: 1.55; }
+.rec-title { font-size: 1.0rem; font-weight: 650; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 4px; }
+.rec-body { font-size: 0.9rem; color: var(--ink); line-height: 1.62; max-width: 92ch; }
 .src-card {
-  background: #ffffff;
-  border: 1px solid #e4eaf0;
-  border-radius: 12px;
-  padding: 14px 16px;
-  height: 150px;
+  background: transparent; border: none; border-top: 1px solid var(--hairline);
+  border-radius: 0; padding: 12px 0 0 0; height: auto; box-shadow: none;
 }
-.src-name { font-weight: 800; color: #16283d; font-size: 0.95rem; }
-.src-meta { color: #6b7c8f; font-size: 0.8rem; margin: 4px 0 8px 0; }
-.src-desc { color: #3d5164; font-size: 0.84rem; line-height: 1.5; }
-.side-brand { font-weight: 800; font-size: 1.05rem; color: #157a76; letter-spacing: 0.5px; }
-h1, h2, h3 { color: #16283d; }
-.stTabs [data-baseweb="tab-list"] { gap: 4px; }
-.stTabs [data-baseweb="tab"] { padding: 6px 12px; }
+.src-name { font-weight: 650; color: var(--ink); font-size: 0.92rem; }
+.src-meta { color: var(--muted); font-size: 0.78rem; margin: 3px 0 6px 0; }
+.src-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+h1, h2, h3 { color: var(--ink); font-family: var(--font); }
+h3 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.02em; }
+.stTabs [data-baseweb="tab-list"] { gap: 20px; border-bottom: 1px solid var(--hairline); }
+.stTabs [data-baseweb="tab"] {
+  background: transparent; padding: 10px 0; font-size: 0.9rem; color: var(--muted); border-radius: 0;
+}
+.stTabs [data-baseweb="tab"][aria-selected="true"] { color: var(--ink); }
+.stTabs [data-baseweb="tab-highlight"] { background: var(--accent); height: 2px; }
+.stTabs [data-baseweb="tab-border"] { display: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+::selection { background: #cfe5ff; }
+@media (max-width: 768px) {
+  .hero-title { font-size: 1.7rem; }
+  .block-container { padding-left: 16px; padding-right: 16px; }
+}
 </style>
 """,
     unsafe_allow_html=True,
@@ -127,12 +139,14 @@ def pct(v, d: int = 1) -> str:
     return "—" if pd.isna(v) else f"{v * 100:.{d}f}%"
 
 
-def kpi(col, label: str, value: str, sub: str) -> None:
-    col.markdown(
-        f'<div class="kpi-card"><div class="kpi-label">{label}</div>'
-        f'<div class="kpi-value">{value}</div><div class="kpi-sub">{sub}</div></div>',
-        unsafe_allow_html=True,
+def metric_strip(items: list[tuple[str, str, str]]) -> None:
+    """Render a single continuous metrics surface (not a grid of floating cards)."""
+    cells = "".join(
+        f'<div class="metric-item"><div class="metric-label">{label}</div>'
+        f'<div class="metric-value">{value}</div><div class="metric-sub">{sub}</div></div>'
+        for label, value, sub in items
     )
+    st.markdown(f'<div class="metric-strip">{cells}</div>', unsafe_allow_html=True)
 
 
 def insight(text: str) -> None:
@@ -143,12 +157,16 @@ def chart(fig, height: int = 370) -> None:
     fig.update_layout(
         template="plotly_white",
         height=height,
-        margin=dict(l=10, r=10, t=42, b=10),
+        margin=dict(l=8, r=8, t=48, b=8),
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
         legend_title_text="",
-        font=dict(family="sans-serif", color=NAVY),
+        font=dict(family=FONT, color=INK, size=12),
+        title_font=dict(size=15, color=INK),
+        colorway=PALETTE,
     )
+    fig.update_xaxes(showgrid=False, zeroline=False, linecolor="#d2d2d7")
+    fig.update_yaxes(showgrid=True, gridcolor="rgba(60,60,67,0.10)", zeroline=False, linecolor="#d2d2d7")
     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
 
 
@@ -156,10 +174,10 @@ def chart(fig, height: int = 370) -> None:
 # Sidebar filters
 # ---------------------------------------------------------------------------
 with st.sidebar:
-    st.markdown('<div class="side-brand">🌍 E-COMMERCE INTELLIGENCE</div>', unsafe_allow_html=True)
-    st.caption("Cross-border data intelligence platform")
+    st.markdown('<div class="side-brand">E-commerce intelligence</div>', unsafe_allow_html=True)
+    st.caption("Cross-border market and logistics view")
     st.divider()
-    st.markdown("**Transaction filters**")
+    st.markdown("**Filters**")
     ALL_MARKETS = sorted(txn_full["Market"].dropna().unique().tolist())
     ALL_CATEGORIES = sorted(txn_full["Category"].dropna().unique().tolist())
     ALL_MODES = sorted(txn_full["Ship Mode"].dropna().unique().tolist())
@@ -169,14 +187,12 @@ with st.sidebar:
     sel_categories = st.multiselect("Category", ALL_CATEGORIES, default=ALL_CATEGORIES)
     sel_modes = st.multiselect("Ship Mode", ALL_MODES, default=ALL_MODES)
     sel_years = st.multiselect("Year", ALL_YEARS, default=ALL_YEARS)
-    st.caption("Filters apply to the transaction views (Global Superstore). The shipping benchmark has its own selector.")
+    st.caption("Applies to transaction views. The shipping benchmark has its own selector.")
     st.divider()
     st.markdown("**Datasets**")
-    st.caption("• Global Superstore — 51,290 transaction lines, 2011–2014")
-    st.caption("• Zenodo #24944148 — 330 parcel freight quotes, 2026-12-02")
-    st.caption("• Zenodo #24944148 — warehouse QC fulfillment benchmarks")
-    st.divider()
-    st.caption("Built for Data Engineering · Session 6")
+    st.caption("Global Superstore: 51,290 lines, 2011–2014")
+    st.caption("Zenodo #24944148: 330 parcel quotes, 2026-12-02")
+    st.caption("Zenodo #24944148: warehouse QC fulfillment benchmarks")
 
 if not sel_markets or not sel_categories or not sel_modes or not sel_years:
     st.warning("Select at least one value in each sidebar filter.")
@@ -199,20 +215,15 @@ if df.empty:
 st.markdown(
     """
 <div class="hero">
-  <div class="hero-kicker">DATA ENGINEERING · CROSS-BORDER E-COMMERCE INTELLIGENCE</div>
   <div class="hero-title">Cross-Border E-commerce Intelligence</div>
-  <div class="hero-sub">
-    From global retail transactions and real cross-border parcel quotes to market,
-    product and logistics decisions — a complete data pipeline, interactive dashboard
-    and business recommendation.
-  </div>
+  <div class="hero-sub">From global retail transactions and real cross-border parcel quotes to market, product and logistics decisions.</div>
 </div>
 """,
     unsafe_allow_html=True,
 )
 
 tab_overview, tab_markets, tab_products, tab_shipping, tab_seasonal, tab_quality, tab_recs = st.tabs(
-    ["📊 Overview", "🌏 Markets", "🛍️ Products & Pricing", "🚚 Shipping & Weight", "📅 Seasonality", "🧹 Data & Quality", "🎯 Recommendations"]
+    ["Overview", "Markets", "Products & Pricing", "Shipping & Weight", "Seasonality", "Data & Quality", "Recommendations"]
 )
 
 # ===========================================================================
@@ -220,13 +231,16 @@ tab_overview, tab_markets, tab_products, tab_shipping, tab_seasonal, tab_quality
 # ===========================================================================
 with tab_overview:
     k = A.kpis(df)
-    cols = st.columns(6)
-    kpi(cols[0], "Revenue", money(k["sales"]), f"{k['rows']:,} order lines")
-    kpi(cols[1], "Profit", money(k["profit"]), f"margin {pct(k['margin'])}")
-    kpi(cols[2], "Orders", f"{k['orders']:,}", f"AOV {money(k['aov'])}")
-    kpi(cols[3], "Units sold", f"{k['units']:,}", "all filtered categories")
-    kpi(cols[4], "Avg discount", pct(k["avg_discount"]), "transaction-level")
-    kpi(cols[5], "Shipping / sales", pct(k["shipping_ratio"]), f"{money(k['shipping_cost'])} freight")
+    metric_strip(
+        [
+            ("Revenue", money(k["sales"]), f"{k['rows']:,} order lines"),
+            ("Profit", money(k["profit"]), f"margin {pct(k['margin'])}"),
+            ("Orders", f"{k['orders']:,}", f"AOV {money(k['aov'])}"),
+            ("Units sold", f"{k['units']:,}", "all filtered categories"),
+            ("Avg discount", pct(k["avg_discount"]), "transaction-level"),
+            ("Shipping / sales", pct(k["shipping_ratio"]), f"{money(k['shipping_cost'])} freight"),
+        ]
+    )
 
     st.write("")
     mkt = A.market_table(df)
@@ -237,7 +251,7 @@ with tab_overview:
         fig = go.Figure()
         fig.add_trace(go.Bar(x=mkt["Market"], y=mkt["Sales"], name="Sales", marker_color=TEAL))
         fig.add_trace(go.Bar(x=mkt["Market"], y=mkt["Profit"], name="Profit", marker_color=GOLD))
-        fig.update_layout(barmode="group", title="Market performance — sales vs profit")
+        fig.update_layout(barmode="group", title="Market performance: sales vs profit")
         chart(fig)
     with c2:
         fig = px.pie(
@@ -459,7 +473,7 @@ with tab_products:
     with c2:
         colors = [CORAL if v < 0 else TEAL for v in bands["Profit"]]
         fig = go.Figure(go.Bar(x=bands["Discount Band"], y=bands["Profit"], marker_color=colors))
-        fig.update_layout(title="Profit by discount band — red = loss")
+        fig.update_layout(title="Profit by discount band (red = loss)")
         chart(fig, height=330)
 
     loss_bands = bands[bands["Profit"] < 0]
@@ -499,12 +513,15 @@ with tab_shipping:
         st.warning("Select at least one destination country.")
     else:
         reg = A.weight_regression(ship)
-        c1, c2, c3, c4, c5 = st.columns(5)
-        kpi(c1, "Avg quote", f"¥{ship['Fee (CNY)'].mean():,.1f}", f"median ¥{ship['Fee (CNY)'].median():,.1f}")
-        kpi(c2, "Avg fee / kg", f"¥{ship['Fee per kg (CNY)'].mean():,.1f}", "varies with weight tier")
-        kpi(c3, "Avg delivery", f"{ship['Avg Days'].mean():.1f} days", "min–max midpoint")
-        kpi(c4, "Weight R²", f"{reg['r2']:.2f}", f"slope ¥{reg['slope']:.3f}/g")
-        kpi(c5, "Weight elasticity", f"{reg['log_elasticity']:.2f}", f"log-log R² {reg['log_r2']:.2f}")
+        metric_strip(
+            [
+                ("Avg quote", f"¥{ship['Fee (CNY)'].mean():,.1f}", f"median ¥{ship['Fee (CNY)'].median():,.1f}"),
+                ("Avg fee / kg", f"¥{ship['Fee per kg (CNY)'].mean():,.1f}", "varies with weight tier"),
+                ("Avg delivery", f"{ship['Avg Days'].mean():.1f} days", "min–max midpoint"),
+                ("Weight R²", f"{reg['r2']:.2f}", f"slope ¥{reg['slope']:.3f}/g"),
+                ("Weight elasticity", f"{reg['log_elasticity']:.2f}", f"log-log R² {reg['log_r2']:.2f}"),
+            ]
+        )
 
         c1, c2 = st.columns([1.15, 1])
         with c1:
@@ -747,11 +764,14 @@ with tab_quality:
         )
 
     st.markdown("### Quality assessment")
-    c1, c2, c3, c4 = st.columns(4)
-    kpi(c1, "Raw → clean", f"{qs['raw_rows']:,} → {qs['clean_rows']:,}", f"{qs['rows_dropped_as_invalid']} invalid rows dropped")
-    kpi(c2, "Duplicates", f"{qs['duplicate_rows']}", f"duplicate Row IDs: {qs['duplicate_row_ids']}")
-    kpi(c3, "Missing postal code", f"{qs['missing_postal_code']:,}", f"{qs['missing_postal_code_pct']}% — imputed 'Unknown'")
-    kpi(c4, "Loss-making lines", f"{qs['negative_profit_rows']:,}", f"{qs['negative_profit_pct']}% of order lines")
+    metric_strip(
+        [
+            ("Raw → clean", f"{qs['raw_rows']:,} → {qs['clean_rows']:,}", f"{qs['rows_dropped_as_invalid']} invalid rows dropped"),
+            ("Duplicates", f"{qs['duplicate_rows']}", f"duplicate Row IDs: {qs['duplicate_row_ids']}"),
+            ("Missing postal code", f"{qs['missing_postal_code']:,}", f"{qs['missing_postal_code_pct']}% — imputed 'Unknown'"),
+            ("Loss-making lines", f"{qs['negative_profit_rows']:,}", f"{qs['negative_profit_pct']}% of order lines"),
+        ]
+    )
     st.write("")
 
     quality_rows = [
